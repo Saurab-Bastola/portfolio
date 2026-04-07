@@ -1,0 +1,181 @@
+/* ================== PORTFOLIO PAGE ================== */
+.portfolio {
+    padding: 110px 20px 100px;
+    text-align: center;
+}
+
+.portfolio h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.portfolio .section-sub {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 50px;
+}
+
+.portfolio-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ================== PROJECT CARD ================== */
+.project-card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    width: min(260px, 90vw);
+    border-radius: var(--radius);
+    cursor: pointer;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.project-card-inner {
+    padding: 0;
+    transition: transform 0.4s ease;
+    transform-style: preserve-3d;
+}
+
+.project-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: var(--radius) var(--radius) 0 0;
+    display: block;
+    background: linear-gradient(135deg, #0d1a2a, #1a0d2a);
+}
+
+/* Image placeholder when no image loads */
+.project-card img::after {
+    content: '';
+    display: block;
+}
+
+.project-card-body {
+    padding: 18px 20px 20px;
+    text-align: left;
+}
+
+.project-card-body h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.project-card-body p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+}
+
+.project-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0, 240, 255, 0.1);
+}
+
+/* Overlay with links */
+.project-card .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transition: var(--transition);
+    border-radius: var(--radius);
+}
+
+.project-card:hover .overlay {
+    opacity: 1;
+}
+
+.project-card .overlay a {
+    padding: 9px 22px;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: var(--transition);
+    letter-spacing: 0.3px;
+}
+
+.project-card .overlay a:first-child {
+    background: var(--primary);
+    color: #000;
+}
+
+.project-card .overlay a:first-child:hover {
+    background: #fff;
+}
+
+.project-card .overlay a:last-child {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+
+.project-card .overlay a:last-child:hover {
+    color: var(--text-primary);
+    border-color: rgba(255,255,255,0.2);
+}
+
+/* ================== SOCIALS ================== */
+.socials {
+    margin-top: 60px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+.socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.socials a.fb:hover {
+    background: #1877f2;
+    border-color: #1877f2;
+    color: #fff;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(24, 119, 242, 0.35);
+}
+
+.socials a.ig:hover {
+    background: linear-gradient(45deg, #ff00c8, #ff9900);
+    border-color: transparent;
+    color: #fff;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(255, 0, 200, 0.3);
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 768px) {
+    .portfolio-container { flex-direction: column; align-items: center; }
+}
